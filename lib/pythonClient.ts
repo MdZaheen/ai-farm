@@ -8,7 +8,9 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-const BASE_URL = process.env.PYTHON_API_URL;
+import { env } from "@/config/env";
+
+const BASE_URL = env.PYTHON_API_URL;
 const DEFAULT_TIMEOUT_MS = 15_000; // 15 seconds
 
 // ─── Custom Errors ────────────────────────────────────────────────────────────
@@ -45,7 +47,7 @@ export async function pythonPost<TBody, TResponse>(
 ): Promise<TResponse> {
   if (!BASE_URL) {
     throw new PythonApiError(
-      "PYTHON_API_URL is not set in environment variables."
+      "PYTHON_API_URL is not set in environment variables. Check config/env.ts."
     );
   }
 

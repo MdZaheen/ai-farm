@@ -1,8 +1,9 @@
 import type { OWMApiResponse, WeatherData } from "@/types/weather";
+import { env } from "@/config/env";
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
-const API_KEY = process.env.OPENWEATHER_API_KEY;
+const API_KEY = env.WEATHER_API_KEY;
 const BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
 
 // ─── Custom Errors ───────────────────────────────────────────────────────────
@@ -40,10 +41,10 @@ function kelvinToCelsius(kelvin: number): number {
  * @throws WeatherApiError    - On any other API/network failure
  */
 export async function fetchWeather(city: string): Promise<WeatherData> {
-  // ── Guard: API key must be configured ─────────────────────────────────────
+  // ── Guard: API key is validated at startup by config/env.ts ───────────────
   if (!API_KEY) {
     throw new WeatherApiError(
-      "OPENWEATHER_API_KEY is not set in environment variables."
+      "WEATHER_API_KEY is not set in environment variables."
     );
   }
 
